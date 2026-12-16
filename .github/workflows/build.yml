@@ -1,0 +1,29 @@
+
+name: Build Auto Deco Android 32-bit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Android 32-bit Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android32
+
+      - name: Upload Android 32-bit mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Auto-Deco-Android32
+          path: ${{ steps.build.outputs.build-output }}/*.geode
+          if-no-files-found: error
